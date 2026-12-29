@@ -35,13 +35,7 @@ Make two agents, Planner and Builder. For each one:
 
 ## 3. Add the skill
 
-Every OpenBot agent reads `~/.agents/skills` on the host, so one copy is enough:
-
-```sh
-git clone https://github.com/RyanPeacan/tarmac-skills
-mkdir -p ~/.agents/skills
-cp -R tarmac-skills/skills/tarmac ~/.agents/skills/
-```
+Every OpenBot agent reads `~/.agents/skills` on the host, so one copy is enough. Paste the prompt from the [README](../README.md#install) into one of the two agents, and add: `Put it in ~/.agents/skills/tarmac.` It follows [these steps](install-with-an-agent.md), which also cover updating. The README has the commands too, if you would rather run them yourself.
 
 An agent doesn't start in a repo, so say where your repos are. Put this in `~/.tarmac.json` on the host, with your own folder:
 

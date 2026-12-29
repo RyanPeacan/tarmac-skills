@@ -27,6 +27,14 @@ Each stage starts with nothing but the card: the spec is an attachment, the crit
 
 ## Install
 
+Paste this into your agent. It installs or updates the skill, and asks before it changes your computer:
+
+```text
+Install the Tarmac skill for me. Follow https://raw.githubusercontent.com/RyanPeacan/tarmac-skills/main/docs/install-with-an-agent.md
+```
+
+Or run the commands yourself:
+
 **Claude Code and T3 Code**
 
 ```sh
@@ -40,6 +48,7 @@ Copy the folder `skills/tarmac` into the tool's skills folder. For Codex:
 
 ```sh
 git clone https://github.com/RyanPeacan/tarmac-skills
+mkdir -p ~/.agents/skills
 cp -R tarmac-skills/skills/tarmac ~/.agents/skills/
 ```
 

@@ -13,10 +13,7 @@ Claude Code can't receive Tarmac's webhooks, so this guide uses a timer. To star
 
 ## 1. Install the skill
 
-```sh
-claude plugin marketplace add RyanPeacan/tarmac-skills
-claude plugin install tarmac@tarmac-skills
-```
+Paste the prompt from the [README](../README.md#install) into Claude Code. It follows [these steps](install-with-an-agent.md), which also cover updating. The README has the commands too, if you would rather run them yourself.
 
 ## 2. Connect Tarmac
 
@@ -60,8 +57,8 @@ Starting a run only to find that no card is waiting still costs money. `scripts/
 
    ```sh
    git clone https://github.com/RyanPeacan/tarmac-skills ~/tarmac-skills
-   printf 'export TARMAC_URL=https://tarmac.example.com\nexport TARMAC_TOKEN=%s\n' "$TARMAC_TOKEN" > ~/.tarmac-env
-   chmod 600 ~/.tarmac-env
+   touch ~/.tarmac-env && chmod 600 ~/.tarmac-env
+   printf "export TARMAC_URL='%s'\nexport TARMAC_TOKEN='%s'\n" "https://tarmac.example.com" "$TARMAC_TOKEN" > ~/.tarmac-env
    ```
 
 2. Save this as `~/tarmac-run.sh`, and make it executable with `chmod +x ~/tarmac-run.sh`:

@@ -15,13 +15,7 @@ Codex can't receive Tarmac's webhooks, so this guide uses a timer. To start work
 
 ## 1. Install the skill
 
-Codex reads skills from `~/.agents/skills`:
-
-```sh
-git clone https://github.com/RyanPeacan/tarmac-skills ~/tarmac-skills
-mkdir -p ~/.agents/skills
-cp -R ~/tarmac-skills/skills/tarmac ~/.agents/skills/
-```
+Paste the prompt from the [README](../README.md#install) into Codex. It follows [these steps](install-with-an-agent.md), which also cover updating. Codex reads skills from `~/.agents/skills`. The README has the commands too, if you would rather run them yourself.
 
 ## 2. Connect Tarmac
 
@@ -37,8 +31,8 @@ Codex reads the token from the environment. Keep it in a file that only you can 
 
 ```sh
 read -rs TARMAC_TOKEN
-printf 'export TARMAC_URL=https://tarmac.example.com\nexport TARMAC_TOKEN=%s\n' "$TARMAC_TOKEN" > ~/.tarmac-env
-chmod 600 ~/.tarmac-env
+touch ~/.tarmac-env && chmod 600 ~/.tarmac-env
+printf "export TARMAC_URL='%s'\nexport TARMAC_TOKEN='%s'\n" "https://tarmac.example.com" "$TARMAC_TOKEN" > ~/.tarmac-env
 echo '. "$HOME/.tarmac-env"' >> ~/.zshrc
 ```
 
@@ -74,7 +68,13 @@ Codex's documentation says to avoid this flag unless you are in a dedicated mach
 
 Starting a run only to find that no card is waiting still costs money. `scripts/waiting.sh` in this repo asks Tarmac first, for free, and prints the key of the card that waits.
 
-1. Save this as `~/tarmac-run.sh`, and make it executable with `chmod +x ~/tarmac-run.sh`:
+1. Clone this repo, which has the script:
+
+   ```sh
+   git clone https://github.com/RyanPeacan/tarmac-skills ~/tarmac-skills
+   ```
+
+2. Save this as `~/tarmac-run.sh`, and make it executable with `chmod +x ~/tarmac-run.sh`:
 
    ```sh
    #!/bin/sh
@@ -84,7 +84,7 @@ Starting a run only to find that no card is waiting still costs money. `scripts/
    cd "$4" && codex exec --dangerously-bypass-approvals-and-sandbox "\$tarmac $1 $KEY"
    ```
 
-2. Add the timer with `crontab -e`, one pair of lines for each repo. Cron has a short `PATH`, so set it to include the folders of `codex`, `git` and `gh`:
+3. Add the timer with `crontab -e`, one pair of lines for each repo. Cron has a short `PATH`, so set it to include the folders of `codex`, `git` and `gh`:
 
    ```cron
    PATH=/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin
