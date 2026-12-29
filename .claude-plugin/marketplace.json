@@ -1,0 +1,11 @@
+{
+  "name": "tarmac-skills",
+  "owner": { "name": "RyanPeacan" },
+  "plugins": [
+    {
+      "name": "tarmac",
+      "source": "./",
+      "description": "Takes cards on a Tarmac board from a request to a reviewed pull request."
+    }
+  ]
+}
