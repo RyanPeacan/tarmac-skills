@@ -1,7 +1,7 @@
 {
   "name": "tarmac",
   "description": "Takes cards on a Tarmac board from a request to a reviewed pull request.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": { "name": "RyanPeacan" },
   "repository": "https://github.com/RyanPeacan/tarmac-skills",
   "keywords": ["tarmac", "kanban", "agents", "review"]
