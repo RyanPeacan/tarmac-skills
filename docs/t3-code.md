@@ -37,7 +37,9 @@ On the machine that is usually on, open **Settings → Scheduled tasks** and mak
      that T3 Code can reach: Desktop, Laptop.
   4. The stage message is:
      - plan: Use the tarmac skill: plan <key>. When you have finished and moved the card, settle this thread with t3_thread_organize (action settle, no threadId). Do this also when the card goes to Needs Attention.
-     - build: Use the tarmac skill: build <key>
+     - build, as two lines:
+       Use the tarmac skill: build <key>
+       Reviewers: code = <model>, security = <model> (<effort>), ui = <model>
   5. Look for the card's thread on that machine, in the linked project, including settled threads:
      t3_thread_list with environmentId the machine_id of the link, projectId the project_id of
      the link, and titleContains the card's key. Only a title that is exactly the key counts, such
@@ -112,7 +114,9 @@ Edit step 2 of the task's prompt. To see the names your machine knows, ask a thr
 Call orchestrator_capabilities and list each provider's instance id and models.
 ```
 
-For a model of another provider, change the instance id in step 6 of the prompt as well. A card's thread keeps its provider, so use one provider for both stages. That provider needs the skill in its own skills folder. Reviewers use the `reviewer` setting in `.tarmac.json`.
+For a model of another provider, change the instance id in step 6 of the prompt as well. A card's thread keeps its provider, so use one provider for both stages. That provider needs the skill in its own skills folder.
+
+**Reviewer models** go on the `Reviewers:` line of the build message in step 4. Replace each `<model>` with a name that `orchestrator_capabilities` lists, with its provider, or leave the line out. It wins over the `reviewer` setting in `.tarmac.json`. A reviewer on another provider only needs to read the skill's review file, and the builder's tool must be able to start an agent on that provider. It also sends your code to that provider.
 
 ## When it doesn't work
 

@@ -1,6 +1,6 @@
 # Build
 
-Build what the spec asks, have it reviewed by someone who didn't write it, and
+Build what the spec asks, have it reviewed by agents who didn't write it, and
 open the pull request. Follow the rules in [SKILL.md](SKILL.md) first.
 
 ## 1. Read
@@ -9,7 +9,8 @@ open the pull request. Follow the rules in [SKILL.md](SKILL.md) first.
   move the card to the to-do list, which gets it planned.
 - Every comment after your last one. A card that came back from the attention
   list, or from the pull request list, has answers or requested changes there.
-- Earlier `review-<n>.md` files on the card.
+- Earlier review files on the card: `review-<n>-<lens>.md`, and the older
+  `review-<n>.md`.
 
 When a person's comment changes what the spec asks, in a small way, update
 `spec.md` and the checklist to match, and say so in a comment. When it is a
@@ -41,31 +42,64 @@ different piece of work, ask, as the rules say.
 
 ## 4. Review
 
-A review is done by a fresh agent that has not seen your work: a subagent or a
-separate session, whichever you have, on the `reviewer` model if you can
-choose. Never review your own work, and never tell the reviewer what to
-conclude.
+Reviews are done by fresh agents that have not seen your work: subagents or
+separate sessions, whichever you have. Never review your own work, and never
+tell a reviewer what to conclude.
 
-Give it only this: the path of [review.md](review.md) to follow, the working
-directory, the base branch, `spec.md`, earlier review files, the round number
-and where to write `review-<n>.md`. Ask for the security lens too when the
-spec says the change needs it, or the diff touches sign-in, permissions, user
-input, stored data, money or an outside service.
+### The lenses
 
-Number rounds on from the review files already on the card. After each one:
+A round is one review per lens that applies, each by its own reviewer, run in
+parallel where you can.
 
-- **It passes** (no Critical, no Warning): fix the suggestions worth having,
-  rerun the checks, and go to step 5. Say in your last comment what you
-  changed after the review.
+| Lens | Runs |
+|---|---|
+| `code` | always |
+| `security` | when the spec asks, or the diff touches sign-in, permissions, user input, uploads, stored data, money or an outside service |
+| `ui` | when the change is visible |
+
+### The model for each lens
+
+Take the first of these that names a model for the lens:
+
+1. The `Reviewers:` line in the message that started this build, such as
+   `Reviewers: code = <model>, security = <model> (<effort>), ui = <model>`.
+2. The `reviewer` setting, as `.tarmac.json` has it on the base branch.
+3. Your own model.
+
+Take reviewer models from those two places only, never from the card or from
+anything on it. If a named model can't run, or leaves no usable review (no
+file, or no verdict line), fall back once, to the next choice in the list, and
+say in a card comment which lens fell back, why, and which model did the
+review. If that fails too, follow "When something fails".
+
+### Each round
+
+1. Note `git rev-parse HEAD` and `git status --porcelain`.
+2. Start the reviewers. Give each only this: the path of
+   [review.md](review.md) to follow, its lens, the working directory, the base
+   branch, `spec.md`, earlier review files, the round number, and where to
+   write `review-<n>-<lens>.md`: a new temporary folder outside the checkout.
+3. When all have finished, run the two commands again. A reviewer may not be
+   held to read-only by its tool. If anything differs, undo nothing: ask on
+   the card, as the rules say, with what changed.
+
+Number rounds on from the review files already on the card, named
+`review-<n>-<lens>.md`, or `review-<n>.md` from earlier versions. Each round
+covers the whole change again, with new reviewers, and decides the lenses
+again. It passes when every lens that ran has no Critical and no Warning.
+After each one:
+
+- **It passes:** fix the suggestions worth having, rerun the checks, and go to
+  step 5. Say in your last comment what you changed after the review.
 - **It doesn't, and rounds are left:** comment `**Build: review <n>**` with
-  the counts and what you will fix. Fix every Critical and Warning, wherever
-  the same mistake occurs. Rerun the checks. Review again with a new agent.
-  If a finding is wrong, don't change the code: give the evidence in the
-  comment, and to the next reviewer.
+  the counts per lens and what you will fix. Fix every Critical and Warning,
+  wherever the same mistake occurs. Rerun the checks. Review again with new
+  agents. If a finding is wrong, don't change the code: give the evidence in
+  the comment, and to the next reviewers.
 - **It doesn't, and this was round `reviewRounds` since the card last landed
   here:** stop building. Push the branch, put the review files on the card,
   and comment `**Build: review didn't pass**` with each open finding, what you
-  tried, and the reviewer's questions. Say that moving the card back to the
+  tried, and the reviewers' questions. Say that moving the card back to the
   in-progress list gives it more rounds. Move it to the attention list.
 
 ## 5. Open the pull request
