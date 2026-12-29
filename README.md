@@ -63,8 +63,8 @@ Use the tarmac skill: sweep
 
 To start a stage by itself when a card lands in a list, see:
 
-- [T3 Code](docs/t3-code.md), which needs nothing else
-- [OpenBot](docs/openbot.md)
+- [T3 Code](docs/t3-code.md), which starts a thread for each card, on any of your machines
+- [OpenBot](docs/openbot.md), where a bot for each stage does the work on the model you give it
 
 Anything else that can receive a webhook and start an agent works too. The message is always `Use the tarmac skill: <stage> <key>`.
 
@@ -94,6 +94,7 @@ Put `.tarmac.json` in a repo's root, or `~/.tarmac.json` for every repo. All fie
   "agents": { "planner": "Planner", "builder": "Builder" },
   "reviewRounds": 3,
   "reviewer": "",
+  "repos": "",
   "base": "",
   "branch": "{key}-{slug}",
   "checks": [],
@@ -102,6 +103,7 @@ Put `.tarmac.json` in a repo's root, or `~/.tarmac.json` for every repo. All fie
 ```
 
 - `reviewer` is the model for the agents that review, in tools that let a session choose one.
+- `repos` is the folder that holds your repos. A session that doesn't start in the card's repo looks for it there, and clones it there if it is missing.
 - `base` is the repo's default branch when empty.
 - `checks` are the commands that must pass before a review. When empty, the builder runs what CI runs.
 

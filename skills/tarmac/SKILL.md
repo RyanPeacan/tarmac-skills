@@ -39,6 +39,7 @@ optional.
 | `agents.builder` | `Builder` | The agent that builds, and sweeps |
 | `reviewRounds` | `3` | Reviews before a person has to look |
 | `reviewer` | none | The model for reviewers, where you can choose one |
+| `repos` | none | The folder that holds your repos, for a session that doesn't start in one |
 | `base` | the repo's default branch | Where branches start and pull requests go |
 | `branch` | `{key}-{slug}` | Branch name, in lower case |
 | `checks` | what CI runs | Commands that must pass, as a list |
@@ -51,9 +52,11 @@ optional.
 1. Call `whoami`. Act as the stage's agent in every change you make.
 2. Claim the card with `claim_card`, unless `next_card` already did. If it
    can't be claimed, another session has it: stop, and change nothing.
-3. Read it with `get_card`. If it isn't in the stage's list, or its project's
-   repo isn't the repo you are in, release it with `release_card`, say why,
-   and stop.
+3. Read it with `get_card`. If it isn't in the stage's list, release it with
+   `release_card`, say why, and stop.
+4. Work in a checkout of the card's project's repo. If you aren't in one,
+   look for one in the `repos` folder of the settings, and clone it there if
+   it is missing. Without that setting, release the card, say why, and stop.
 
 **The card is the handover.** What the next stage needs goes on the card: the
 spec as an attachment, the criteria as its checklist, decisions as comments,
