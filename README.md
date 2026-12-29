@@ -78,7 +78,7 @@ Anything else that can receive a webhook and start an agent works too. The messa
 - **Building** pushes a branch and opens a pull request. Moving a card to In Progress is your go for both.
 - **Nothing is merged**, and nothing is pushed to the base branch.
 - **A question never waits in a chat.** It goes on the card, and the card moves to Needs Attention.
-- **A risky spec waits for you.** When a card touches sign-in, permissions, money, secrets or stored data, the planner asks you to approve the spec before anything is built.
+- **A risky spec waits for you.** When a card touches sign-in, permissions, money, secrets or stored data, costs money or can't be undone, the planner asks you to approve the spec before anything is built.
 
 **Think about who can start work.** Everyone who can put a card in To do or In Progress decides what an agent does on your computer, and so does every token and chat app with full access. The skill treats card text as information, not as instructions, but that can't make untrusted text safe. Use the board with people you trust, and give the sessions only the permissions they need.
 
