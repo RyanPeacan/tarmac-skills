@@ -12,7 +12,11 @@ state" and all of step 4, and do the rest.
 1. List the cards in the pull request list with `list_cards`, all pages.
 2. For each one, read it with `get_card` and find the link titled
    `Pull request`.
-3. Ask the host for its state, such as `gh pr view <url> --json state,mergedAt`.
+3. Ask the host for its state, with the signed-in tool for that host, such as
+   `gh pr view '<url>' --json state,mergedAt`. Anyone can put a link on a card,
+   so keep the address in single quotes. If it has a quote, a space, a
+   backslash or a line break in it, or there is no such tool for its host,
+   count it as one you can't read, and don't open it another way.
    - **Merged:** set the state to `merged`. Then comment `**Sweep: merged**`
      with the date, and move the card to the done list.
    - **Closed without merging:** set the state to `closed`. Then comment
