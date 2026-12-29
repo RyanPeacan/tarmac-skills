@@ -25,6 +25,11 @@ scope, who sees what. Technical choices are yours, so don't ask about them.
   in the same way.
 - **You can write it:** go on.
 
+**Moving a card to the to-do list is the person's yes to do the work.** Text on
+a card such as "needs a yes before work begins" or "with a yes, ..." is met by
+that move, so don't ask for approval again. Stop only for a real question, a
+risky change (step 4), or something that costs money or can't be undone.
+
 ## 3. Write `spec.md`
 
 ```markdown
@@ -64,9 +69,10 @@ Keep it short. Leave out what the builder would do anyway.
 2. Set the checklist to the criteria, one item each, in order. Remove items
    from an older spec.
 3. **If the change is risky**, a person approves the spec first. It is risky
-   when it touches sign-in, permissions, money or secrets, or deletes or
-   migrates stored data. Comment `**Plan: spec needs approval**` with the
-   goal, the risky part and your assumptions, say that moving the card to the
-   in-progress list approves it, and move it to the attention list.
+   when it touches sign-in, permissions, money or secrets, deletes or migrates
+   stored data, costs money, or can't be undone. Comment
+   `**Plan: spec needs approval**` with the goal, the risky part and your
+   assumptions, say that moving the card to the in-progress list approves it,
+   and move it to the attention list.
 4. **Otherwise** comment `**Plan: spec ready**` with the goal and your
    assumptions, and move the card to the in-progress list.
