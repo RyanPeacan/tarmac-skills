@@ -31,8 +31,8 @@ Codex reads the token from the environment. Keep it in a file that only you can 
 
 ```sh
 read -rs TARMAC_TOKEN
-printf 'export TARMAC_URL=https://tarmac.example.com\nexport TARMAC_TOKEN=%s\n' "$TARMAC_TOKEN" > ~/.tarmac-env
-chmod 600 ~/.tarmac-env
+touch ~/.tarmac-env && chmod 600 ~/.tarmac-env
+printf "export TARMAC_URL='%s'\nexport TARMAC_TOKEN='%s'\n" "https://tarmac.example.com" "$TARMAC_TOKEN" > ~/.tarmac-env
 echo '. "$HOME/.tarmac-env"' >> ~/.zshrc
 ```
 
