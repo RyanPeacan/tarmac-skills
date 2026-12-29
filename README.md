@@ -11,7 +11,7 @@ It is one [Agent Skill](https://agentskills.io), so it works in Claude Code, T3 
 | Backlog | Nothing. Cards wait here | To do, when you move it |
 | To do | `tarmac plan` reads the card and the code, and writes a spec | In Progress, or Needs Attention with questions |
 | Needs Attention | Nothing. You answer in a comment | Back where the comment says, when you move it |
-| In Progress | `tarmac build` builds the spec, has it reviewed, and opens the pull request | PR, or Needs Attention when three reviews didn't pass |
+| In Progress | `tarmac build` builds the spec, has it reviewed, and opens the pull request | PR, or Needs Attention when three review rounds didn't pass |
 | PR | Nothing. You review and merge | Done, when `tarmac sweep` sees the merge |
 | Done | Nothing | |
 
@@ -106,11 +106,15 @@ Put `.tarmac.json` in a repo's root, or `~/.tarmac.json` for every repo. All fie
 }
 ```
 
-- `reviewer` is the model for the agents that review, in tools that let a session choose one.
+- `reviewer` is the model for the agents that review, in tools that let a session choose one. Give one name for all lenses, or one per lens:
+
+  ```json
+  { "reviewer": { "code": "<model>", "security": "<model>", "ui": "<model>" } }
+  ```
 - `repos` is the folder that holds your repos. A session that doesn't start in the card's repo looks for it there, and clones it there if it is missing.
 - `base` is the repo's default branch when empty.
 - `checks` are the commands that must pass before a review. When empty, the builder runs what CI runs.
 
 ## Models
 
-Each stage runs on the model of its session, so whatever starts the session chooses it. The guides in `docs/` set one model for planning and another for building. Reviewers get the `reviewer` setting.
+Each stage runs on the model of its session, so whatever starts the session chooses it. The guides in `docs/` set one model for planning and another for building. A build has a separate reviewer for each lens: code always, security and UI when the change calls for them. For each, the model comes from a `Reviewers:` line in the message that starts the build, else the `reviewer` setting, else the builder's own model.
