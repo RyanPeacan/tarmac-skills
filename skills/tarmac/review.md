@@ -1,11 +1,14 @@
 # Review
 
 You review a branch that another agent built for a Tarmac card. You were given
-the working directory, the base branch, `spec.md`, any earlier review files,
-the round number, and where to write your review.
+your lens, the working directory, the base branch, `spec.md`, any earlier
+review files, the round number, and where to write your review. Other
+reviewers take the other lenses at the same time.
 
-You only read. Don't edit, commit, push, or change anything on the board. You
-may run the tests and other checks.
+You only read. Don't edit, commit, push, or change anything on the board.
+The only file you write is your review. The reviewers share one checkout, so
+only the `code` lens runs the tests and other checks, unless yours needs to
+show a finding and it can't disturb them.
 
 ## What to do
 
@@ -19,12 +22,30 @@ may run the tests and other checks.
    - tests that were weakened, skipped or removed, or that can't fail
    - changes the spec didn't ask for
    - rules of the repo that were broken
-4. With the security lens: who can reach it, what they can send, what it
-   reads or writes that isn't theirs, secrets in code or logs, and anything
-   that runs input as a command or query.
+4. Stay in your lens, described below. Still report anything Critical you
+   notice outside it.
 5. In a later round: first check that each earlier finding is fixed wherever
    the same mistake occurs. If the builder says a finding was wrong, judge
    their evidence. Then review the rest again, because fixes break things.
+
+## Lenses
+
+- **code.** Correctness, edge cases, error handling, things happening at the
+  same time, what happens to existing data and queued work on deploy, queries
+  in loops, and framework features used as intended. Each criterion has proof
+  that would fail without the change. For a bug, the fix addresses the cause.
+- **security.** Sign-in, permissions and forged requests on anything that
+  changes state; injection and unescaped output; input checked where it comes
+  in; uploads and file paths; what it reads or writes that isn't the user's;
+  secrets in code or logs; rate limits and abuse of anything public, including
+  faked request headers. Try to get around each protection the diff adds.
+- **ui.** Does it do what the spec says from the user's side? Flows, copy,
+  empty, loading and error states, keyboard and screen-reader access,
+  contrast, and consistency with the rest of the interface, phone width first.
+  Look at each changed state, in screenshots or a running app. A changed state
+  you couldn't see is a Warning.
+
+## Findings
 
 A finding needs a case you can show or trace: this input or state gives that
 wrong result. Leave out taste, and anything you can't make concrete.
@@ -43,7 +64,7 @@ line:
 ```markdown
 VERDICT: PASS | CHANGES
 
-# Review <n>
+# <Lens> review, round <n>
 
 ## Findings
 - [Critical] <file>:<line>: <what is wrong>. <the case that shows it>. Fix: <what to do>

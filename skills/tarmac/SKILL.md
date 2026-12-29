@@ -1,6 +1,6 @@
 ---
 name: tarmac
-description: Works on cards from a Tarmac board. Plans a card into a spec, builds it on a branch with an independent review and opens the pull request, or moves merged cards to Done. Use when a message says "tarmac plan", "tarmac build", "tarmac sweep" or "tarmac setup", or asks to plan, build or sweep Tarmac cards.
+description: Works on cards from a Tarmac board. Plans a card into a spec, builds it on a branch with independent reviews and opens the pull request, or moves merged cards to Done. Use when a message says "tarmac plan", "tarmac build", "tarmac sweep" or "tarmac setup", or asks to plan, build or sweep Tarmac cards.
 ---
 
 # Tarmac
@@ -37,8 +37,8 @@ optional.
 | `lists.done` | `Done` | Finished cards |
 | `agents.planner` | `Planner` | The agent that plans |
 | `agents.builder` | `Builder` | The agent that builds, and sweeps |
-| `reviewRounds` | `3` | Reviews before a person has to look |
-| `reviewer` | none | The model for reviewers, where you can choose one |
+| `reviewRounds` | `3` | Review rounds before a person has to look |
+| `reviewer` | none | The model for reviewers: one name, or one per lens ([build.md](build.md)) |
 | `repos` | none | The folder that holds your repos, for a session that doesn't start in one |
 | `base` | the repo's default branch | Where branches start and pull requests go |
 | `branch` | `{key}-{slug}` | Branch name, in lower case |
