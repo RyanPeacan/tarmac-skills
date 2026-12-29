@@ -7,7 +7,7 @@ The skill is the folder [`skills/tarmac`](https://github.com/RyanPeacan/tarmac-s
 ## Rules for every step
 
 - **Ask before you change the computer.** Before anything that reaches further than one repo, show the exact commands, say what they change, and wait for a yes. That covers plugins, folders in the home folder, MCP servers and shell profiles. A yes covers only the commands you showed. Your tool's own permission prompt doesn't replace it. If nobody can answer, stop and report the commands.
-- **Never touch the token.** Tarmac's token is a secret. Don't ask for it in the chat, and don't read it or put it in a command. Don't run or open anything that can show it: `claude mcp get tarmac` (it prints the token), `env`, `~/.claude.json`, `~/.tarmac-env` or `~/.t3/userdata/settings.json`. If you see the token anyway, don't repeat it. Tell the person to revoke it in Tarmac and make a new one.
+- **Never touch the token.** Tarmac's token is a secret. Don't ask for it in the chat, and don't read it or put it in a command. Don't run or open anything that can show it: `claude mcp get tarmac` (it prints the token), `env`, `~/.claude.json`, `~/.tarmac-env`, `~/.t3/userdata/settings.json`, or the file where another tool keeps its MCP servers. If you see the token anyway, don't repeat it. Tell the person to revoke it in Tarmac and make a new one.
 - **Never overwrite a copy that is already there** before step 2 says that you can.
 - Fill in what is in `<angle brackets>` yourself. Write full paths, because a variable you set may be gone in your next command.
 - The commands are for macOS and Linux. On Windows, use WSL, or do the same with the tools you have.
