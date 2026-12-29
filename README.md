@@ -61,10 +61,14 @@ Use the tarmac skill: sweep
 
 `next` in place of the key takes the top free card of the repo's project in that stage's list.
 
-To start a stage by itself when a card lands in a list, see:
+To have cards worked on by themselves, follow the guide for what you use:
 
-- [T3 Code](docs/t3-code.md), which starts a thread for each card, on any of your machines
-- [OpenBot](docs/openbot.md), where a bot for each stage does the work on the model you give it
+| Guide | How work starts | Where it runs |
+|---|---|---|
+| [T3 Code](docs/t3-code.md) | Tarmac's webhook starts a thread for each card | Any of your linked machines |
+| [OpenBot](docs/openbot.md) | Tarmac's webhook wakes an agent for each stage | The OpenBot host |
+| [Claude Code](docs/claude-code.md) | A timer checks for a waiting card | Your machine, or Claude's cloud |
+| [Codex](docs/codex.md) | A timer checks for a waiting card | Your machine |
 
 Anything else that can receive a webhook and start an agent works too. The message is always `Use the tarmac skill: <stage> <key>`.
 

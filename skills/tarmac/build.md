@@ -17,8 +17,9 @@ different piece of work, ask, as the rules say.
 
 ## 2. Get on the branch
 
-- Look for the card's branch on the remote: its name starts with the key in
-  lower case, such as `tar-42-`. If it exists, continue on it. If the card has
+- Look for the card's branch on the remote. Its name follows the `branch`
+  setting, so by default it starts with the key in lower case, such as
+  `tar-42-`. If it exists, continue on it. If the card has
   a pull request link, the branch is published: never rebase it.
 - Otherwise make one from the newest base, named by the `branch` setting.
 - Use this checkout when it is clean and on the base branch. If not, someone
