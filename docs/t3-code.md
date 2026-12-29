@@ -5,7 +5,7 @@ One T3 Code task receives every card that lands in To do or In Progress, and han
 ## Before you start
 
 - Tarmac has a public `https` address, and its queue is running.
-- Every machine that works on cards has the skill, Tarmac as an MCP server, and the repos. See the [README](../README.md#what-you-need).
+- Every machine that works on cards has the skill, Tarmac as an MCP server, and the repos. See the [README](../README.md#what-you-need). An agent can [install the skill](install-with-an-agent.md) on each one: paste the prompt from the [README](../README.md#install) into a thread there.
 - The machines are [linked](https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md#link-another-environment) in T3 Code. One of them is usually on. It gets the task below, and needs a public webhook URL, which requires T3 Connect.
 - Every machine that works on cards runs T3 Code 0.1.18 or later, so `t3_thread_send` supports `freshContext`.
 - **Settings → Labs → Thread groups** is on for each linked machine, so card threads sit in the dispatcher's group.

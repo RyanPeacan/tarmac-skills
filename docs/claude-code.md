@@ -13,10 +13,7 @@ Claude Code can't receive Tarmac's webhooks, so this guide uses a timer. To star
 
 ## 1. Install the skill
 
-```sh
-claude plugin marketplace add RyanPeacan/tarmac-skills
-claude plugin install tarmac@tarmac-skills
-```
+Paste the prompt from the [README](../README.md#install) into Claude Code. It follows [these steps](install-with-an-agent.md), which also cover updating. The README has the commands too, if you would rather run them yourself.
 
 ## 2. Connect Tarmac
 
