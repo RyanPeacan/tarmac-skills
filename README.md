@@ -118,3 +118,7 @@ Put `.tarmac.json` in a repo's root, or `~/.tarmac.json` for every repo. All fie
 ## Models
 
 Each stage runs on the model of its session, so whatever starts the session chooses it. The guides in `docs/` set one model for planning and another for building. A build has a separate reviewer for each lens: code always, security and UI when the change calls for them. For each, the model comes from a `Reviewers:` line in the message that starts the build, else the `reviewer` setting, else the builder's own model.
+
+## Licence
+
+Tarmac skills is open source under the [MIT License](LICENSE.md). You can use, change, share and sell it, as long as you keep the copyright and licence text with it. It comes without any warranty.
