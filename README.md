@@ -4,6 +4,8 @@ A skill that takes cards on a [Tarmac](https://github.com/RyanPeacan/tarmac) boa
 
 It is one [Agent Skill](https://agentskills.io), so it works in Claude Code, T3 Code, Codex and other tools that read `SKILL.md`.
 
+No Tarmac board yet? Follow [From nothing to your first pull request](https://github.com/RyanPeacan/tarmac/blob/main/docs/getting-started.md). It sets up Tarmac on your own computer, connects your coding agent and installs this skill.
+
 ## How a card moves
 
 | List | What happens | Where the card goes |
